@@ -1,0 +1,11 @@
+**/__pycache__/
+
+build/
+
+firmware/crt0.d
+firmware/crt0.o
+firmware/main.d
+firmware/main.o
+firmware/main.bin
+firmware/main.elf
+firmware/main.elf.map
