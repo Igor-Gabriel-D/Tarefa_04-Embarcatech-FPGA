@@ -72,3 +72,41 @@ Para compilar e executar o SoC e o firmware do acelerador de produto escalar, s�
 
 - **Meson** (para builds adicionais): `pip3 install meson`
 
+## Instruções de Compilação e Execução
+
+### 1. Preparação do Ambiente
+
+Antes de compilar, certifique-se de ter configurado o ambiente da **OSS CAD Suite** e da **toolchain RISC-V**:
+
+```bash
+source caminhp/para/o/oss-cad-suite/environment
+```
+
+### 2. Geração do SoC com LiteX
+
+
+```bash
+python3 litex/colorlight_i5.py --board i9 --revision 7.2 --build --cpu-type=picorv32 --ecppack-compress
+```
+
+### 3. Compilação do Firmware
+
+```bash
+cd firmware/
+make
+```
+
+### 4. Gravação do Bitstream na FPGA
+
+```bash
+openFPGALoader -b colorlight-i5 build/colorlight_i5/gateware/colorlight_i5.bit
+```
+### 5. Execução e Teste via Terminal Serial
+
+
+```bash
+litex_term /dev/ttyACM0 --speed 115200 --kernel firmware/main.bin
+```
+
+
+
