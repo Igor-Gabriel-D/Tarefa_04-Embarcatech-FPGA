@@ -45,3 +45,30 @@ O SoC é composto por:
 4. Ler `result` para obter o resultado final.
 
 ---
+
+## Dependências do Projeto
+
+Para compilar e executar o SoC e o firmware do acelerador de produto escalar, são necessárias as seguintes ferramentas e pacotes:
+
+### Pacotes do sistema (Ubuntu/Debian)
+
+- `automake`
+- `autotools-dev`
+- `build-essential`
+- `ninja-build`
+- `git`
+- `cmake`
+- `python3`
+- `python3-pip`
+- `wget`
+
+### Toolchains e suítes de FPGA
+
+- **OSS CAD Suite** (Yosys, NextPNR, ECPPACK, etc.)
+
+- **RISC-V Toolchain**
+
+- **LiteX** framework
+
+- **Meson** (para builds adicionais): `pip3 install meson`
+
